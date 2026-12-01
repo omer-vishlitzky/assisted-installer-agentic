@@ -35,9 +35,12 @@ a fix.
 
 ## Open the PR and prevent duplicate work
 
-Open the PR referencing the CVE identifiers and the linked Jira ticket in the
-description. Opening it does not require further approval; this flow is authorized
-by the run itself. Link the PR on the Jira ticket so ticket-driven flows can see it.
+Open the PR from the target's fork, the same way the tool's fork mode does: push the
+branch to the fork recorded in `targets.yaml` and open the PR from there. Never push a
+branch to the target repository directly. Reference the CVE identifiers and the linked
+Jira ticket in the description. Opening the PR does not require further approval; this
+flow is authorized by the run itself. Link the PR on the Jira ticket so ticket-driven
+flows can see it.
 
 Then make sure the next run will not re-patch the same CVE: either add a record to
 `cves.yaml` following the existing schema exactly — status `pending`, with `pr_url`,

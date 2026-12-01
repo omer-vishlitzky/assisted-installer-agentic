@@ -49,6 +49,14 @@ Jira, and either the GitHub App set (`GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`,
 `GITHUB_APP_INSTALLATION_ID`) or a `GH_TOKEN`. Verify the environment before running;
 a missing toolchain or credential is `blocked`, not a partial run.
 
+Run the patcher in fork mode. Fork mode pushes fix branches to the fork recorded in
+each target's `fork_url` and opens PRs from that fork, instead of pushing branches to
+the target repository directly; it requires a `GH_TOKEN` with push access to the
+forks. Before patching, verify every target in scope has a `fork_url`; if one is
+missing, create the fork and record it in `targets.yaml` first. A missing fork or
+fork credential is `blocked` for patching, not a reason to push to the target
+repository directly.
+
 ## Commands
 
 Each phase is a one-shot batch command run from the repository root. All support a
@@ -57,9 +65,10 @@ dry run and accept target filters.
 - Fetch: `make fetch`. Trivy-scans every target repository and branch, matches Jira
   tickets in the configured projects, decides which records are auto-patchable, and
   updates `cves.yaml`.
-- Patch: `make patch`. Patches every record in `new` within the severity threshold,
-  runs the target's post-patch commands, opens one PR per CVE and module, and updates
-  `cves.yaml` to `pending` or `failed`.
+- Patch: `make patch-fork`, which runs the patcher with fork mode enabled. Patches
+  every record in `new` within the severity threshold, runs the target's post-patch
+  commands, opens one PR per CVE and module from the target's recorded fork, and
+  updates `cves.yaml` to `pending` or `failed`.
 - Monitor: `make monitor`. For every `pending` record: rebases dirty PRs, retests
   failing CI within its own attempt cap, adds the merge labels when CI is green,
   marks merged PRs `done`, and closes a linked Jira ticket once all of its CVEs are

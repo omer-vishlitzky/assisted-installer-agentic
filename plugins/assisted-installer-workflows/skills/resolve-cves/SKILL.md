@@ -47,8 +47,9 @@ this workflow; count them in the report and do not act on them.
 
 ## Classify and act on each open CVE
 
-Run the tool's patch phase once to cover all `new` records in scope; the tool handles
-them together. Do not invoke it per record when one invocation covers them. After it
+Run the tool's patch phase once, in fork mode, to cover all `new` records in scope;
+the tool handles them together. Do not invoke it per record when one invocation covers
+them. After it
 finishes, read `cves.yaml` again and verify each claimed outcome: a record moved to
 `pending` must have an existing PR that targets the recorded branch, and a record
 moved to `failed` or `not_applicable` must carry a recorded reason. Then act by state:
